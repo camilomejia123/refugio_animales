@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitar Adopción</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f7f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #2d4739;
+        }
+
+        form {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #2d4739;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1f332a;
+        }
+    </style>
+</head>
+<body>
+    <h1>Formulario de Adopción</h1>
+    <form method="POST">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" name="nombre" id="nombre" required>
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" name="email" id="email" required>
+
+        <label for="telefono">Teléfono</label>
+        <input type="text" name="telefono" id="telefono" required>
+
+        <label for="direccion">Dirección</label>
+        <input type="text" name="direccion" id="direccion" required>
+
+        <label for="ciudad">Ciudad</label>
+        <input type="text" name="ciudad" id="ciudad" required>
+
+        <label for="ocupacion">Ocupación</label>
+        <input type="text" name="ocupacion" id="ocupacion" required>
+
+        <label for="animal_id">Selecciona el animal a adoptar</label>
+        <select name="animal_id" id="animal_id" required>
+            {% for animal in animales %}
+                <option value="{{ animal.id_animal }}">{{ animal.nombre }}</option>
+            {% endfor %}
+        </select>
+
+
+        <label for="mensaje">¿Por qué deseas adoptar?</label>
+        <textarea name="mensaje" id="mensaje" rows="4" required></textarea>
+
+        <button type="submit">Enviar solicitud</button>
+    </form>
+</body>
+</html>

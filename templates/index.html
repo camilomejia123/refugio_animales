@@ -1,0 +1,57 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+  <section class="bienvenida">
+    <h1>Bienvenido al Refugio de Animales</h1>
+    <p>Tu nuevo mejor amigo te está esperando. ¡Adopta, salva una vida y gana un compañero fiel!</p>
+  </section>
+
+  <section class="destacados">
+    <h2>Nuestros animales destacados</h2>
+    <div class="galeria">
+      <div class="animal">
+        <img src="{{ url_for('static', filename='img/perro1.jpg') }}" alt="Perro en adopción">
+        <h3>Firulais</h3>
+        <p>Macho - 3 años - Juguetón y amoroso</p>
+      </div>
+      <div class="animal">
+        <img src="{{ url_for('static', filename='img/gato1.jpg') }}" alt="Gato en adopción">
+        <h3>Michi</h3>
+        <p>Hembra - 2 años - Dulce y tranquila</p>
+      </div>
+      <div class="animal">
+        <img src="{{ url_for('static', filename='img/perro2.jpg') }}" alt="Perro en adopción">
+        <h3>Rocky</h3>
+        <p>Macho - 1 año - Energético y protector</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <h2>¿Por qué adoptar con nosotros?</h2>
+    <ul>
+      <li>✔ Cuidamos y rehabilitamos a los animales rescatados.</li>
+      <li>✔ Nos aseguramos de que cada adopción sea responsable.</li>
+      <li>✔ Te acompañamos en todo el proceso.</li>
+    </ul>
+    <a href="{{ url_for('solicitar_adopcion') }}" class="boton-adopta">¡Quiero adoptar!</a>
+  </section>
+  <section class="testimonios">
+    <h2>Historias que inspiran</h2>
+    <div class="testimonio-contenedor">
+        <div class="testimonio">
+        <p>"Adoptamos a Luna hace 6 meses y ha sido la mejor decisión. Es cariñosa y nos ha llenado de alegría. ¡Gracias Refugio de Animales!"</p>
+        <strong>- Camila R.</strong>
+        </div>
+        <div class="testimonio">
+        <p>"Rocky llegó a nuestro hogar luego de un proceso fácil y lleno de amor. El refugio nos apoyó en todo momento."</p>
+        <strong>- Juan M.</strong>
+        </div>
+        <div class="testimonio">
+        <p>"Nunca imaginé cuánto podía cambiar mi vida un animalito rescatado. ¡Gracias por unirnos con nuestro nuevo mejor amigo!"</p>
+        <strong>- Laura y Pedro</strong>
+        </div>
+    </div>
+  </section>
+
+{% endblock %}
