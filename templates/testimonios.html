@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 class="titulo-2">Testimonios de Adopción</h1>
+
+<div class="testimonios-contenedor">
+  {% if testimonios %}
+    {% for t in testimonios %}
+      <div class="testimonio-card">
+        <h3>{{ t.nombre }}</h3>
+        <p class="fecha">{{ t.fecha|default("", true) }}</p>
+        <p class="mensaje">“{{ t.mensaje }}”</p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No hay testimonios todavía. ¡Sé el primero en compartir tu experiencia!</p>
+  {% endif %}
+</div>
+
+<!-- Formulario para enviar nuevo testimonio -->
+<section class="nuevo-testimonio">
+  <h2>Comparte tu experiencia</h2>
+  <form method="POST" action="{{ url_for('testimonios') }}">
+    <label for="nombre">Nombre</label>
+    <input type="text" name="nombre" id="nombre" required>
+
+    <label for="mensaje">Tu testimonio</label>
+    <textarea name="mensaje" id="mensaje" rows="4" required></textarea>
+
+    <button type="submit">Enviar</button>
+  </form>
+</section>
+{% endblock %}

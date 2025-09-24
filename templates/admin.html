@@ -1,37 +1,39 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Panel Admin</title>
-</head>
-<body>
-    <h1>Solicitudes de Adopción</h1>
-    <table border="1">
-        <tr>
-            <th>Solicitante</th>
-            <th>Animal</th>
-            <th>Fecha</th>
-            <th>Estado</th>
-            <th>Acciones</th>
-        </tr>
-        {% for s in solicitudes %}
-        <tr>
-            <td>{{ s.nombre_completo }}</td>
-            <td>{{ s.animal }}</td>
-            <td>{{ s.fecha_solicitud }}</td>
-            <td>{{ s.estado }}</td>
-            <td>
-                {% if s.estado == 'Pendiente' %}
-                    <a href="/aprobar/{{ s.id_solicitud }}">✔️ Aprobar</a> |
-                    <a href="/rechazar/{{ s.id_solicitud }}">❌ Rechazar</a>
-                {% else %}
-                    -
-                {% endif %}
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
-    <a href="/agregar"><button>➕ Agregar Animal</button></a>
+{% extends 'layout.html' %}
 
-</body>
-</html>
+{% block content %}
+<div class="solicitudes-container">
+  <h1>Solicitudes de Adopción</h1>
+
+  <table class="solicitudes-table">
+    <tr>
+      <th>Solicitante</th>
+      <th>Animal</th>
+      <th>Fecha</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+    {% for s in solicitudes %}
+    <tr>
+      <td>{{ s.nombre_completo }}</td>
+      <td>{{ s.animal }}</td>
+      <td>{{ s.fecha_solicitud }}</td>
+      <td>{{ s.estado }}</td>
+      <td>
+        {% if s.estado == 'Pendiente' %}
+          <a href="{{ url_for('aprobar', id_solicitud=s.id_solicitud) }}"
+             class="action-link action-approve">✔️ Aprobar</a>
+          <a href="{{ url_for('rechazar', id_solicitud=s.id_solicitud) }}"
+             class="action-link action-reject">❌ Rechazar</a>
+        {% else %}
+          -
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a href="{{ url_for('agregar_animal') }}">
+    <button class="add-animal-btn">➕ Agregar Animal</button>
+  </a>
+</div>
+{% endblock %}

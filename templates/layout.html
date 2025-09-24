@@ -4,21 +4,30 @@
   <meta charset="UTF-8">
   <title>Refugio de Animales</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style/style.css') }}">
 </head>
 <body>
   <header>
     <nav class="navbar">
       <div class="logo">Refugio de Animales</div>
-        <ul class="nav-links">
-            <li><a href="{{ url_for('index') }}">Inicio</a></li>
-            <li><a href="{{ url_for('solicitar_adopcion') }}">Adopta</a></li>
-            <li><a href="{{ url_for('testimonios') }}">Testimonios</a></li>
-            <li><a href="{{ url_for('login') }}">Iniciar Sesión</a></li>
-            {% if session.get('usuario') %}
-                <li><a href="{{ url_for('logout') }}">Cerrar Sesión</a></li>
-            {% endif %}
-        </ul>
+      <ul class="nav-links">
+          <li><a href="{{ url_for('index') }}">Inicio</a></li>
+          <li><a href="{{ url_for('animales') }}">Adopta</a></li>
+          <li><a href="{{ url_for('testimonios') }}">Testimonios</a></li>
+          <!-- ✅ NUEVO enlace de donaciones -->
+          <li><a href="{{ url_for('donar') }}">Donar</a></li>
+
+          {% if session.get('rol') == 'Admin' %}
+              <li><a href="{{ url_for('panel_admin') }}">Panel de Admin</a></li>
+              <li><a href="{{ url_for('agregar_animal') }}">Agregar Animal</a></li>
+          {% endif %}
+
+          {% if session.get('id_usuario') %}
+              <li><a href="{{ url_for('logout') }}">Cerrar Sesión</a></li>
+          {% else %}
+              <li><a href="{{ url_for('login') }}">Iniciar Sesión</a></li>
+          {% endif %}
+      </ul>
     </nav>
   </header>
 
