@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-box">
+    <h2>Iniciar Sesión</h2>
+    <form action="{{ url_for('login') }}" method="POST" class="auth-form">
+      <div class="form-group">
+        <label for="nombre_usuario">Usuario</label>
+        <input type="text" id="nombre_usuario" name="nombre_usuario" required>
+      </div>
+
+      <div class="form-group">
+        <label for="contrasena">Contraseña</label>
+        <input type="password" id="contrasena" name="contrasena" required>
+      </div>
+
+      <button type="submit" class="btn-primary">Entrar</button>
+    </form>
+
+    <p class="redirect-text">
+      ¿No tienes cuenta? 
+      <a href="{{ url_for('registrar') }}">Regístrate aquí</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

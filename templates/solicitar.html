@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="solicitar-container">
+  <form method="POST" class="form-solicitar">
+    <h1>Formulario de Adopción</h1>
+
+    <!-- Animal a adoptar -->
+    <label for="animal_id">Selecciona el animal a adoptar</label>
+    <select name="animal_id" id="animal_id" required>
+        {% for animal in animales %}
+            <option value="{{ animal.id_animal }}">{{ animal.nombre }}</option>
+        {% endfor %}
+    </select>
+
+    <!-- Mensaje del solicitante -->
+    <label for="mensaje">¿Por qué deseas adoptar?</label>
+    <textarea name="mensaje" id="mensaje" rows="4" required></textarea>
+
+    <button type="submit">Enviar solicitud</button>
+  </form>
+</div>
+{% endblock %}
+ 

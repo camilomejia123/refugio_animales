@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="agregar-container">
+  <form class="form-agregar" method="POST" action="{{ url_for('editar_animal', id_animal=animal.id_animal) }}">
+    <h1>Editar Animal</h1>
+
+    <label for="nombre">Nombre:</label>
+    <input type="text" name="nombre" value="{{ animal.nombre }}" required>
+
+    <label for="especie">Especie:</label>
+    <select name="especie" required>
+      <option value="Perro" {% if animal.especie == 'Perro' %}selected{% endif %}>Perro</option>
+      <option value="Gato" {% if animal.especie == 'Gato' %}selected{% endif %}>Gato</option>
+      <option value="Otro" {% if animal.especie == 'Otro' %}selected{% endif %}>Otro</option>
+    </select>
+
+    <label for="raza">Raza:</label>
+    <input type="text" name="raza" value="{{ animal.raza }}">
+
+    <label for="edad">Edad:</label>
+    <input type="number" name="edad" value="{{ animal.edad }}" min="0">
+
+    <label for="sexo">Sexo:</label>
+    <select name="sexo" required>
+      <option value="Macho" {% if animal.sexo == 'Macho' %}selected{% endif %}>Macho</option>
+      <option value="Hembra" {% if animal.sexo == 'Hembra' %}selected{% endif %}>Hembra</option>
+    </select>
+
+    <label for="tamaño">Tamaño:</label>
+    <select name="tamaño" required>
+      <option value="Pequeño" {% if animal.tamaño == 'Pequeño' %}selected{% endif %}>Pequeño</option>
+      <option value="Mediano" {% if animal.tamaño == 'Mediano' %}selected{% endif %}>Mediano</option>
+      <option value="Grande" {% if animal.tamaño == 'Grande' %}selected{% endif %}>Grande</option>
+    </select>
+
+    <label for="descripcion">Descripción:</label>
+    <textarea name="descripcion" rows="4">{{ animal.descripcion }}</textarea>
+
+    <button type="submit">Guardar Cambios</button>
+  </form>
+</div>
+{% endblock %}

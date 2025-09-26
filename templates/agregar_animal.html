@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="agregar-container">
+  <form action="{{ url_for('agregar_animal') }}" method="POST" enctype="multipart/form-data" class="form-agregar">
+    <h1>Registrar Nuevo Animal</h1>
+
+    <label>Nombre:</label>
+    <input type="text" name="nombre" required>
+
+    <label>Especie:</label>
+    <select name="especie" required>
+      <option value="Perro">Perro</option>
+      <option value="Gato">Gato</option>
+      <option value="Otro">Otro</option>
+    </select>
+
+    <label>Raza:</label>
+    <input type="text" name="raza" required>
+
+    <label>Edad:</label>
+    <input type="number" name="edad" required>
+
+    <label>Sexo:</label>
+    <select name="sexo" required>
+      <option value="Macho">Macho</option>
+      <option value="Hembra">Hembra</option>
+    </select>
+
+    <label>Tamaño:</label>
+    <select name="tamaño" required>
+      <option value="Pequeño">Pequeño</option>
+      <option value="Mediano">Mediano</option>
+      <option value="Grande">Grande</option>
+    </select>
+
+    <label>Descripción:</label>
+    <textarea name="descripcion" required></textarea>
+
+    <label>Foto:</label>
+    <input type="file" name="foto" accept="image/*">
+
+    <button type="submit">Agregar Animal</button>
+  </form>
+</div>
+{% endblock %}

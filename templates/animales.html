@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 class="titulo">Animales Disponibles para Adopción</h1>
+
+<div class="animales-grid">
+  {% for animal in animales %}
+  <div class="animal-card">
+      {% if animal.foto %}
+        <img src="{{ url_for('static', filename='images/' ~ animal.foto) }}" alt="{{ animal.nombre }}">
+      {% else %}
+        <img src="{{ url_for('static', filename='images/default.jpg') }}" alt="Sin imagen">
+      {% endif %}
+
+      <div class="card-content">
+          <h2>{{ animal.nombre }}</h2>
+          <p><strong>Especie:</strong> {{ animal.especie }}</p>
+          <p><strong>Raza:</strong> {{ animal.raza }}</p>
+          <p><strong>Edad:</strong> {{ animal.edad }} años</p>
+          <p><strong>Sexo:</strong> {{ animal.sexo }}</p>
+          <p><strong>Tamaño:</strong> {{ animal.tamaño }}</p>
+          <p>{{ animal.descripcion }}</p>
+      </div>
+
+      <!-- Botones CRUD solo para Admin -->
+      {% if session.get('rol') == 'Admin' %}
+      <div class="card-actions">
+          <a href="{{ url_for('editar_animal', id_animal=animal.id_animal) }}" class="btn btn-edit">✏️ Editar</a>
+          <a href="{{ url_for('eliminar_animal', id_animal=animal.id_animal) }}"
+             class="btn btn-delete"
+             onclick="return confirm('¿Seguro que deseas eliminar este animal?')">🗑️ Eliminar</a>
+      </div>
+      {% endif %}
+
+      <!-- Solicitud de adopción visible para todos -->
+      <a href="{{ url_for('solicitar_adopcion', animal_id=animal.id_animal) }}"
+        class="btn btn-adoptar">🐾 Solicitar Adopción</a>
+
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

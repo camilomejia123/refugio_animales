@@ -1,0 +1,56 @@
+{% extends 'layout.html' %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Encuentra a tu compañero ideal</h1>
+    <p>Adopta, salva una vida y llena tu hogar de alegría.</p>
+    <a class="cta-button" href="{{ url_for('animales') }}">¡Quiero adoptar!</a>
+  </div>
+</section>
+
+<section class="highlight">
+  <h2>Animales Destacados</h2>
+  <div class="gallery">
+    {% for animal in animales_destacados %}
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/' ~ animal.foto) }}" alt="{{ animal.nombre }}">
+      <div class="card-body">
+        <h3>{{ animal.nombre }}</h3>
+        <p>{{ animal.especie }} • {{ animal.edad }} años</p>
+
+        <!-- 🔗 Botón para solicitar adopción -->
+        <a href="{{ url_for('solicitar_adopcion', animal_id=animal.id_animal) }}"
+           class="btn-adoptar">🐾 Adoptar</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="info">
+  <h2>¿Por qué adoptar con nosotros?</h2>
+  <div class="info-grid">
+    <div class="info-item">🐾 Rescatamos y rehabilitamos animales</div>
+    <div class="info-item">🤝 Acompañamiento durante todo el proceso</div>
+    <div class="info-item">🏡 Promovemos adopciones responsables</div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <h2>Historias que inspiran</h2>
+  <div class="testimonial-grid">
+    <div class="testimonial">
+      <p>"Adoptar fue la mejor decisión. Luna nos cambió la vida."</p>
+      <span>- Camila R.</span>
+    </div>
+    <div class="testimonial">
+      <p>"Rocky llenó nuestro hogar de amor y energía."</p>
+      <span>- Juan M.</span>
+    </div>
+  </div>
+</section>
+
+<div class="donate-cta">
+  <a href="{{ url_for('donar') }}" class="donate-button">💚 Quiero donar</a>
+</div>
+{% endblock %}
